@@ -18,22 +18,24 @@ export default function NewsPage() {
             Tin tức & Sự kiện
           </h1>
           <p className="mt-4 text-lg text-slate-600 dark:text-slate-400">
-            Cập nhật những thông tin mới nhất về công nghệ, sản phẩm và các sự
-            kiện nổi bật.
+            Cập nhật những thông tin mới nhất về công nghệ, sản phẩm và các sự kiện nổi bật.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {mockNews.map((article) => (
+          {mockNews.map((article, index) => (
             <Link
               key={article.id}
               href={`/news/${article.slug}`}
-              className="group flex flex-col overflow-hidden rounded-[2rem] border border-slate-100 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/50">
-              <div className="relative aspect-[4/3]` w-full overflow-hidden">
+              className="group flex flex-col overflow-hidden rounded-[2rem] border border-slate-100 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/50"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden">
                 <Image
                   src={article.image}
                   alt={article.title}
                   fill
+                  priority={index < 2}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-900 backdrop-blur-sm dark:bg-slate-950/80 dark:text-white">
