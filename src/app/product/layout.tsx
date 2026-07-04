@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     "Browse our complete catalog of premium smart technology devices, from cutting-edge smartphones to advanced wearables and smart home accessories.",
   openGraph: {
-    title: "Products - Helicorp",
+    title: "Products - SMARTFUTURE",
     description:
       "Browse our complete catalog of premium smart technology devices, from cutting-edge smartphones to advanced wearables and smart home accessories.",
     type: "website",

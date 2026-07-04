@@ -4,7 +4,7 @@ import { Star } from "lucide-react";
 
 import { Product } from "@/types/product";
 import { Button } from "@/components/ui/button";
-import { formatCategory } from "@/lib/helper";
+import { formatCategory, formatPrice } from "@/lib/helper";
 
 interface ProductCardProps {
   product: Product;
@@ -12,12 +12,6 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, priority = false }: ProductCardProps) {
-  const formatPrice = (price: number) =>
-    new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-    }).format(price);
-
   return (
     <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border/60 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg dark:bg-slate-900/60">
       <div className="absolute left-2 top-2 z-10 flex flex-col gap-1">
@@ -66,10 +60,10 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           </h3>
         </Link>
 
-        <div className="mt-3 flex items-end justify-between gap-2">
+        <div className="mt-3 flex flex-col gap-3">
           <div className="min-w-0">
             {product.originalPrice && product.originalPrice > product.price && (
-              <span className="block text-[9px] text-muted-foreground line-through">
+              <span className="block text-[10px] text-muted-foreground line-through">
                 {formatPrice(product.originalPrice)}
               </span>
             )}
@@ -82,8 +76,8 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           <Button
             render={<Link href={`/product/${product.slug}`} />}
             nativeButton={false}
-            size="xs"
-            className="h-7 shrink-0 rounded-full px-3 text-[10px]">
+            size="sm"
+            className="w-full h-8 rounded-full text-[11px] font-medium">
             Xem chi tiết
           </Button>
         </div>

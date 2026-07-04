@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { News, mockNews } from "@/types/news";
+import { News } from "@/types/news";
 import { formatCategory } from "@/lib/helper";
+import { Button } from "@/components/ui/button";
+import { mockNews } from "../../../public/data/news";
 
 function NewsCard({
   news,
@@ -48,9 +50,9 @@ function NewsCard({
                   : "bg-white/20 text-white border border-white/30"
             }`}>
             {news.isLatest
-              ? "Latest"
+              ? "Mới nhất"
               : news.isPromotion
-                ? "Promotion"
+                ? "Khuyến mãi"
                 : formatCategory(news.category)}
           </span>
         </div>
@@ -81,11 +83,11 @@ export function NewsSection() {
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center mb-16 sm:mb-20">
           <h2 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-foreground">
-            Latest News & Promotions
+            Tin tức & Khuyến mãi mới nhất
           </h2>
           <p className="mt-6 text-lg leading-8 text-slate-600 dark:text-muted-foreground">
-            Stay updated with smart technology news, product launches, and
-            special offers.
+            Cập nhật những tin tức về công nghệ thông minh, sản phẩm ra mắt và
+            các ưu đãi đặc biệt.
           </p>
         </div>
 
@@ -102,6 +104,18 @@ export function NewsSection() {
               <NewsCard key={news.id} news={news} isLarge={false} />
             ))}
           </div>
+        </div>
+
+        {/* View All Button */}
+        <div className="mt-12 flex justify-center sm:mt-16">
+          <Button
+            render={<Link href="/news" />}
+            nativeButton={false}
+            variant="outline"
+            size="lg"
+            className="rounded-full px-8 font-medium">
+            Xem tất cả tin tức
+          </Button>
         </div>
       </div>
     </section>

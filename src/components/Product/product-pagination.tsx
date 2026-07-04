@@ -1,3 +1,5 @@
+"use client";
+
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface ProductPaginationProps {
@@ -23,6 +25,11 @@ export function ProductPagination({
   // Generate page numbers
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
+  const handlePageChange = (page: number) => {
+    onPageChange(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/50 pt-8 sm:flex-row">
       <div className="text-sm text-muted-foreground">
@@ -35,7 +42,7 @@ export function ProductPagination({
 
       <div className="flex items-center gap-1">
         <button
-          onClick={() => onPageChange(currentPage - 1)}
+          onClick={() => handlePageChange(currentPage - 1)}
           disabled={currentPage === 1}
           className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/50 bg-transparent text-foreground transition-colors hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-slate-800"
           aria-label="Previous page">
@@ -45,7 +52,7 @@ export function ProductPagination({
         {pages.map((page) => (
           <button
             key={page}
-            onClick={() => onPageChange(page)}
+            onClick={() => handlePageChange(page)}
             className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-sm font-medium transition-colors ${
               currentPage === page
                 ? "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
@@ -56,7 +63,7 @@ export function ProductPagination({
         ))}
 
         <button
-          onClick={() => onPageChange(currentPage + 1)}
+          onClick={() => handlePageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
           className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/50 bg-transparent text-foreground transition-colors hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-slate-800"
           aria-label="Next page">

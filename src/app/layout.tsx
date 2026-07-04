@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
 import { Navbar } from "@/components/navbar";
@@ -7,28 +7,23 @@ import { Footer } from "@/components/footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const inter = Inter({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-sans",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://helicorp.com"),
   title: {
-    template: "%s | Helicorp",
-    default: "Helicorp - Smart Technology for Modern Living",
+    template: "%s | SMARTFUTURE",
+    default: "SMARTFUTURE - Smart Technology for Modern Living",
   },
   description:
     "Your ultimate destination for the latest smart devices and accessories.",
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Helicorp",
+    siteName: "SMARTFUTURE",
   },
 };
 
@@ -39,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning>
+      <body className={`${inter.variable} font-sans antialiased`} suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

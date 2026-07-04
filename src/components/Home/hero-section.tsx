@@ -4,9 +4,9 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const trustItems = [
-  "50+ Smart Products",
-  "20+ Global Brands",
-  "AI Powered Devices",
+  "Các sản phẩm thông minh",
+  "Các thương hiệu nổi tiếng",
+  "Thiết bị tích hợp AI",
 ];
 
 export function HeroSection() {
@@ -34,18 +34,13 @@ export function HeroSection() {
       <div className="relative z-10 grid min-h-screen w-full grid-cols-1 items-center px-4 sm:px-6 lg:grid-cols-2 lg:px-12 xl:px-20 2xl:px-28">
         {/* Left Content */}
         <div className="max-w-3xl text-center lg:text-left">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-background/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-primary shadow-sm backdrop-blur">
-            <Sparkles className="h-3.5 w-3.5" />
-            FUTURE-READY SMART DEVICES
-          </div>
-
           <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl xl:text-7xl">
-            Discover smart technology for modern living.
+            Công nghệ thông minh, trải nghiệm vượt trội.
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg lg:mx-0">
-            Explore next-generation smart products designed to improve health,
-            productivity, security, and everyday convenience.
+            Mang sức mạnh của công nghệ thông minh đến công việc, sức khỏe và
+            cuộc sống hàng ngày của bạn.
           </p>
 
           <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
@@ -54,17 +49,17 @@ export function HeroSection() {
               nativeButton={false}
               size="lg"
               className="h-12 rounded-full px-7 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/20 active:translate-y-0">
-              Explore Products
+              Khám phá sản phẩm
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
 
             <Button
-              render={<Link href="/service" />}
+              render={<Link href="/contact" />}
               nativeButton={false}
               variant="outline"
               size="lg"
               className="h-12 rounded-full bg-background/70 px-7 backdrop-blur transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/20 active:translate-y-0">
-              Learn More
+              Tìm hiểu thêm
             </Button>
           </div>
 

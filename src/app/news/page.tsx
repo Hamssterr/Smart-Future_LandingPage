@@ -1,7 +1,8 @@
-import { mockNews } from "@/types/news";
 import Link from "next/link";
 import Image from "next/image";
 import { formatCategory, formatDate } from "@/lib/helper";
+import { BackButton } from "@/components/back-button";
+import { mockNews } from "../../../public/data/news";
 
 export const metadata = {
   title: "Tin tức & Sự kiện | Smart Technology Future",
@@ -13,12 +14,15 @@ export default function NewsPage() {
   return (
     <main className="min-h-screen bg-slate-50 pb-24 pt-24 dark:bg-slate-950 sm:pt-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <BackButton />
+
         <div className="mb-16 text-center">
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
             Tin tức & Sự kiện
           </h1>
           <p className="mt-4 text-lg text-slate-600 dark:text-slate-400">
-            Cập nhật những thông tin mới nhất về công nghệ, sản phẩm và các sự kiện nổi bật.
+            Cập nhật những thông tin mới nhất về công nghệ, sản phẩm và các sự
+            kiện nổi bật.
           </p>
         </div>
 
@@ -27,8 +31,7 @@ export default function NewsPage() {
             <Link
               key={article.id}
               href={`/news/${article.slug}`}
-              className="group flex flex-col overflow-hidden rounded-[2rem] border border-slate-100 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/50"
-            >
+              className="group flex flex-col overflow-hidden rounded-[2rem] border border-slate-100 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/50">
               <div className="relative aspect-[4/3] w-full overflow-hidden">
                 <Image
                   src={article.image}

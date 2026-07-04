@@ -1,8 +1,7 @@
 import { Metadata } from "next";
 import { CompanyIntro } from "@/components/contact/company-intro";
-import { ContactInfo } from "@/components/contact/contact-info";
-import { ProductConsultationForm } from "@/components/contact/product-consultation-form";
-import { ServiceRequestForm } from "@/components/contact/service-request-form";
+import { UnifiedContactForm } from "@/components/contact/unified-contact-form";
+import { ContactInfoStacked } from "@/components/contact/contact-info-stacked";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -16,11 +15,16 @@ export default function ContactPage() {
       <CompanyIntro />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <ContactInfo />
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Left Column: Form */}
+          <div className="lg:col-span-7 xl:col-span-8">
+            <UnifiedContactForm />
+          </div>
 
-        <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
-          <ProductConsultationForm />
-          <ServiceRequestForm />
+          {/* Right Column: Contact Info Stacked */}
+          <div className="lg:col-span-5 xl:col-span-4">
+            <ContactInfoStacked />
+          </div>
         </div>
       </div>
     </main>

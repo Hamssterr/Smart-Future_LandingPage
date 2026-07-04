@@ -17,8 +17,16 @@ export function formatDate(dateStr: string) {
 }
 
 export function formatPrice(price: number) {
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("vi-VN", {
     style: "currency",
-    currency: "USD",
+    currency: "VND",
   }).format(price);
+}
+export function getLabel(
+  options: { label: string; value: string }[],
+  value: string,
+  placeholder: string,
+) {
+  if (!value || value === "all") return placeholder;
+  return options.find((item) => item.value === value)?.label ?? placeholder;
 }

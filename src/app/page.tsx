@@ -5,15 +5,15 @@ import { NewsSection } from "@/components/Home/news";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Helicorp - Smart Technology for Modern Living",
+  title: "SMARTFUTURE - Công nghệ thông minh cho cuộc sống hiện đại",
   description:
-    "Explore our curated collection of premium smart technology devices designed for the modern lifestyle. Shop smartphones, wearables, and smart home accessories.",
+    "Khám phá bộ sưu tập thiết bị công nghệ thông minh cao cấp dành cho phong cách sống hiện đại. Mua sắm điện thoại thông minh, thiết bị đeo và phụ kiện nhà thông minh.",
   openGraph: {
-    title: "Helicorp - Smart Technology for Modern Living",
+    title: "SMARTFUTURE - Công nghệ thông minh cho cuộc sống hiện đại",
     description:
-      "Explore our curated collection of premium smart technology devices designed for the modern lifestyle. Shop smartphones, wearables, and smart home accessories.",
+      "Khám phá bộ sưu tập thiết bị công nghệ thông minh cao cấp dành cho phong cách sống hiện đại. Mua sắm điện thoại thông minh, thiết bị đeo và phụ kiện nhà thông minh.",
     url: "https://helicorp.com",
-    siteName: "Helicorp",
+    siteName: "SMARTFUTURE",
     type: "website",
   },
 };

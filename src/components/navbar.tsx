@@ -41,7 +41,7 @@ export const Navbar = () => {
         {/* Logo */}
         <div className="flex flex-1 items-center">
           <Link href="/" className="text-xl font-bold tracking-tight">
-            MY<span className="text-primary">Logo</span>
+            smart<span className="text-primary">FUTURE</span>
           </Link>
         </div>
         {/* Menu content */}
@@ -70,7 +70,7 @@ export const Navbar = () => {
               size="icon"
               onClick={() => router.push("/cart")}
               className="relative rounded-full">
-              <ShoppingCart className="h-5 w-5" />
+              <ShoppingCart className="h-5 w-5 text-slate-700 transition-colors dark:text-primary" />
               <span className="sr-only">Giỏ hàng</span>
             </Button>
             {isMounted && totalItems > 0 && (

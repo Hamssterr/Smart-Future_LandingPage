@@ -3,7 +3,7 @@ import { ServiceSection } from "@/components/services/service-section";
 import { ProcessService } from "@/components/services/process-service";
 
 export const metadata: Metadata = {
-  title: "Dịch vụ sửa chữa TopCare",
+  title: "Dịch vụ sửa chữa",
   description:
     "Dịch vụ sửa chữa uy tín chuẩn Apple: iPhone, iPad, Macbook, Watch, AirPods. Xem bảng giá tham khảo.",
 };

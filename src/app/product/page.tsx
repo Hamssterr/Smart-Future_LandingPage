@@ -58,10 +58,12 @@ function ProductsContent() {
     // 3. Price Filter
     if (priceFilter !== "all") {
       result = result.filter((p) => {
-        if (priceFilter === "under-100") return p.price < 100;
-        if (priceFilter === "100-300") return p.price >= 100 && p.price <= 300;
-        if (priceFilter === "300-600") return p.price > 300 && p.price <= 600;
-        if (priceFilter === "above-600") return p.price > 600;
+        if (priceFilter === "under-5m") return p.price < 5000000;
+        if (priceFilter === "5m-15m")
+          return p.price >= 5000000 && p.price <= 15000000;
+        if (priceFilter === "15m-30m")
+          return p.price > 15000000 && p.price <= 30000000;
+        if (priceFilter === "above-30m") return p.price > 30000000;
         return true;
       });
     }
@@ -98,14 +100,33 @@ function ProductsContent() {
     <div className="min-h-screen bg-slate-50 pb-24 pt-24 sm:pt-32 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
-            Our Products
+        <div className="mx-auto mb-14 max-w-4xl text-center">
+          <h1 className="text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl dark:text-white">
+            Thế giới{" "}
+            <span className="bg-linear-to-r from-primary to-blue-500 bg-clip-text text-transparent">
+              công nghệ thông minh
+            </span>
           </h1>
-          <p className="mt-4 text-lg leading-8 text-slate-600 dark:text-muted-foreground">
-            Explore our curated collection of premium smart technology devices
-            designed for the modern lifestyle.
+
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg dark:text-muted-foreground">
+            Bộ sưu tập các thiết bị công nghệ hiện đại từ những thương hiệu hàng
+            đầu, mang đến trải nghiệm sống tiện nghi, an toàn và hiệu quả hơn
+            mỗi ngày.
           </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <span className="rounded-full border bg-background px-4 py-2 text-sm font-medium text-muted-foreground shadow-sm">
+              {products.length}+ sản phẩm
+            </span>
+
+            <span className="rounded-full border bg-background px-4 py-2 text-sm font-medium text-muted-foreground shadow-sm">
+              20+ thương hiệu
+            </span>
+
+            <span className="rounded-full border bg-background px-4 py-2 text-sm font-medium text-muted-foreground shadow-sm">
+              Chính hãng 100%
+            </span>
+          </div>
         </div>
 
         {/* Filters */}
@@ -148,7 +169,8 @@ function ProductsContent() {
 
 export default function ProductsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-slate-50 dark:bg-slate-950" />}>
+    <Suspense
+      fallback={<div className="min-h-screen bg-slate-50 dark:bg-slate-950" />}>
       <ProductsContent />
     </Suspense>
   );
