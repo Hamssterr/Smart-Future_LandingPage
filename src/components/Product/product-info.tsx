@@ -8,6 +8,7 @@ import { Brand } from "@/types/brand";
 import { formatCategory, formatPrice } from "@/lib/helper";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/store/use-cart-store";
+import Link from "next/link";
 
 interface ProductInfoProps {
   product: Product;
@@ -77,18 +78,18 @@ export function ProductInfo({ product, brand }: ProductInfoProps) {
         </span>
       </div>
 
-      <div className="mb-8 flex items-end gap-3">
-        <span className="text-4xl font-bold text-slate-900 dark:text-white">
+      <div className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span className="text-3xl font-bold text-slate-900 sm:text-4xl dark:text-white">
           {formatPrice(product.price)}
         </span>
         {product.originalPrice && product.originalPrice > product.price && (
-          <span className="mb-1 text-xl text-muted-foreground line-through">
+          <span className="text-lg text-muted-foreground line-through sm:text-xl">
             {formatPrice(product.originalPrice)}
           </span>
         )}
         {product.originalPrice && product.originalPrice > product.price && (
-          <span className="mb-2 ml-2 inline-flex items-center rounded-md bg-red-500/10 px-2 py-1 text-xs font-semibold text-red-600 ring-1 ring-inset ring-red-500/20 dark:text-red-400">
-            Save{" "}
+          <span className="inline-flex items-center rounded-md bg-red-500/10 px-2 py-1 text-xs font-semibold text-red-600 ring-1 ring-inset ring-red-500/20 dark:text-red-400">
+            Giảm{" "}
             {Math.round(
               ((product.originalPrice - product.price) /
                 product.originalPrice) *
@@ -113,6 +114,8 @@ export function ProductInfo({ product, brand }: ProductInfoProps) {
           Thêm vào giỏ hàng
         </Button>
         <Button
+          render={<Link href="/contact" />}
+          nativeButton={false}
           size="lg"
           variant="outline"
           className="h-12 flex-1 rounded-full border-2 border-primary/20 bg-primary/5 text-base font-semibold text-primary transition-all hover:-translate-y-0.5 hover:bg-primary/10 sm:h-14">
